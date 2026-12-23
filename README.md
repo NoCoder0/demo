@@ -1,41 +1,22 @@
 # AIV Demo
 
-昇腾 AIV（AI Vector Core）通信与计算相关的可复现示例。
+[独立 HCCP 双卡 READ / WRITE](demo/aiv_hccp_urma/README.md) 在 vLLM 容器中用 `libra` 建立双端 CTP/RM 连接。rank0 的 AIV 直接构造 WQE、提交 Doorbell、检查 CQE，支持 4 KiB 单条和双核 8192 块的读写校验。运行前请核对设备映射和 EID。
 
-## 目录
+[DynamicIO 2.1.1 双卡 AIV 直驱 URMA 示例](demo/2.1.1_aiv_direct_pipeline/README.md) 演示如何用 HCOMM 建立两条 UB_CTP 通道，在 rank0 的 AIV 核上分批读取 rank1 的离散设备内存。
 
-| 路径 | 内容 |
-|---|---|
-| `demo/2.1.1_aiv_direct_pipeline/` | DynamicIO 2.1.1「三阶段流水」AIV 直驱 URMA 复现 |
+已在 Linux aarch64、双 Ascend 950DT、CANN 9.2.1 环境验证建链和数据正确性。默认使用两个 AIV 核，每批 128 个 READ，共 8192 块 × 656 B。当前通过标量循环组装 WQE，尚未验证文章中的 SIMT 并行构造和三阶段硬件重叠。
 
-## demo/2.1.1_aiv_direct_pipeline
+## 快速开始
 
-复现 DynamicIO 文章 2.1.1 节的三阶段流水：AIV 用 SIMT 线程并行构造一批 WQE（V），
-MTE3 把整批 WQE 搬进发送队列 SQ（M），Scalar 为整批敲一次 doorbell（S）。
-三个阶段跑在三套物理独立的硬件上，不同批次可以重叠（V2 / M1 / S0）。
-
-单机双卡：rank0 发起 URMA READ，rank1 提供「远端 DDR」数据源。
-规模对齐原文实验：8192 块 × 656 B。
-
-完整说明、构建方式、以及**需要按实际环境校正的假设清单**见
-[`demo/2.1.1_aiv_direct_pipeline/README.md`](demo/2.1.1_aiv_direct_pipeline/README.md)。
-
-### 快速构建
+在共享机器上先确认两张卡空闲，将命令中的设备编号替换为实际可用的逻辑 ID。
 
 ```bash
-source /path/to/Ascend/cann/set_env.sh
+source /usr/local/Ascend/cann/set_env.sh
+npu-smi info
 cd demo/2.1.1_aiv_direct_pipeline
-make HCOMM_REPO=/path/to/hcomm   # hcomm 仓库，提供部分公开头文件
-make run
+make -j2
+make link-only DEVICES="0 1"
+make run DEVICES="0 1"
 ```
 
-### 依赖
-
-- CANN toolkit（含 `ascendc` 编译器与 AIV 运行时）
-- `hcomm` 仓库（https://gitcode.com/cann/hcomm）—— 提供 `HcommChannelGetStatus` 等公开头文件
-- 双卡 Ascend 950 系列环境
-
-## 注意
-
-本仓库中的代码未经编译验证（开发环境无 CANN 工具链）。
-每个 demo 的 README 都列出了需要按实际 CANN 版本校正的位置。
+示例直接使用 CANN 安装目录中的头文件、编译器和动态库。参数、源码入口和实测输出见 [Demo 说明](demo/2.1.1_aiv_direct_pipeline/README.md)。
