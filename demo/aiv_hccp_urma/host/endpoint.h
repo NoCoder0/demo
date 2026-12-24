@@ -80,42 +80,42 @@ struct Segment {
     void Register(void* ctx, Region& region, uint64_t bytes)
     {
         // Keep all registered pages within this allocation, including its last page.
-        constexpr uint64_t mask = 4095;
-        region.size = (bytes + 64 + mask) & ~mask; // reserve an end guard even for 4 KiB transfers
-        CHECK(aclrtMalloc(&base, region.size + mask, ACL_MEM_MALLOC_HUGE_ONLY));
-        region.va = (reinterpret_cast<uint64_t>(base) + mask) & ~mask;
+        constexpr uint64_t pageMask = 4095;
+        region.size = (bytes + 64 + pageMask) & ~pageMask; // reserve an end guard even for 4 KiB transfers
+        CHECK(aclrtMalloc(&base, region.size + pageMask, ACL_MEM_MALLOC_HUGE_ONLY));
+        region.va = (reinterpret_cast<uint64_t>(base) + pageMask) & ~pageMask;
 
-        HccpTokenId id{};
-        CHECK(RaCtxTokenIdAlloc(ctx, &id, &tokenHandle));
-        MrRegInfoT mr{};
-        mr.in.mem = {region.va, region.size};
-        auto& ub = mr.in.ub;
+        HccpTokenId tokenId{};
+        CHECK(RaCtxTokenIdAlloc(ctx, &tokenId, &tokenHandle));
+        MrRegInfoT registration{};
+        registration.in.mem = {region.va, region.size};
+        auto& ub = registration.in.ub;
         ub.flags.bs.tokenPolicy = MEM_SEG_TOKEN_PLAIN_TEXT;
         ub.flags.bs.tokenIdValid = 1;
         ub.flags.bs.nonPin = 1;
         ub.flags.bs.access = MEM_SEG_ACCESS_READ | MEM_SEG_ACCESS_WRITE;
         ub.tokenIdHandle = tokenHandle;
         ub.tokenValue = std::random_device{}();
-        CHECK(RaCtxLmemRegister(ctx, &mr, &local));
-        region.key = mr.out.key;
+        CHECK(RaCtxLmemRegister(ctx, &registration, &local));
+        region.key = registration.out.key;
         Require(region.key.size <= sizeof(region.key.value), "bad memory key length");
 
-        rtMemUbTokenInfo process{region.va, region.size, 0, 0};
-        CHECK(rtUbDevQueryInfo(QUERY_PROCESS_TOKEN, &process));
+        rtMemUbTokenInfo processToken{region.va, region.size, 0, 0};
+        CHECK(rtUbDevQueryInfo(QUERY_PROCESS_TOKEN, &processToken));
         // Raw RTS encoding, unlike hcomm's RtsUbDevQueryInfo wrapper.
-        region.tid = process.tokenId >> 8;
-        region.token = process.tokenValue;
+        region.tid = processToken.tokenId >> 8;
+        region.token = processToken.tokenValue;
         Require(region.tid <= 0xfffff, "HBM token ID exceeds WQE field");
     }
 
     void Import(void* ctx, const Region& peer)
     {
         if (!peer.key.size) return;
-        MrImportInfoT mr{};
-        mr.in.key = peer.key;
-        mr.in.ub.flags.bs.access = MEM_SEG_ACCESS_READ | MEM_SEG_ACCESS_WRITE;
-        mr.in.ub.tokenValue = peer.token;
-        CHECK(RaCtxRmemImport(ctx, &mr, &imported));
+        MrImportInfoT importInfo{};
+        importInfo.in.key = peer.key;
+        importInfo.in.ub.flags.bs.access = MEM_SEG_ACCESS_READ | MEM_SEG_ACCESS_WRITE;
+        importInfo.in.ub.tokenValue = peer.token;
+        CHECK(RaCtxRmemImport(ctx, &importInfo, &imported));
     }
 
     void Release(void* ctx)
@@ -198,15 +198,15 @@ struct Queue {
 
 uint64_t FindCtp(void* ctx, HccpEid local, HccpEid peer)
 {
-    GetTpCfg cfg{};
-    cfg.flag.bs.ctp = 1;
-    cfg.transMode = CONN_RM;
-    cfg.localEid = local;
-    cfg.peerEid = peer;
-    HccpTpInfo tp{};
-    unsigned count = 1;
+    GetTpCfg tpQuery{};
+    tpQuery.flag.bs.ctp = 1;
+    tpQuery.transMode = CONN_RM;
+    tpQuery.localEid = local;
+    tpQuery.peerEid = peer;
+    HccpTpInfo tpInfo{};
+    unsigned tpCount = 1;
     void* request = nullptr;
-    CHECK(RaGetTpInfoListAsync(ctx, &cfg, &tp, &count, &request));
+    CHECK(RaGetTpInfoListAsync(ctx, &tpQuery, &tpInfo, &tpCount, &request));
     AsyncReqResult result{};
     auto deadline = std::chrono::steady_clock::now() + 10s;
     int rc;
@@ -216,8 +216,8 @@ uint64_t FindCtp(void* ctx, HccpEid local, HccpEid peer)
     }
     Check(rc, "RaGetAsyncReqResult");
     Check(result.reqResult, "CTP query");
-    Require(count == 1 && tp.tpHandle, "no CTP for selected EID pair");
-    return tp.tpHandle;
+    Require(tpCount == 1 && tpInfo.tpHandle, "no CTP for selected EID pair");
+    return tpInfo.tpHandle;
 }
 
 struct Endpoint {
@@ -225,41 +225,43 @@ struct Endpoint {
     Segment src{}, dst{};
     Queue queues[2]{};
 
-    void Connect(Device& dev, Exchange& exchange)
+    void Connect(Device& device, Exchange& exchange)
     {
-        auto& here = exchange.desc[dev.rank];
-        const auto& peer = exchange.desc[1 - dev.rank];
-        const auto& opt = dev.opt;
+        auto& localDesc = exchange.desc[device.rank];
+        const auto& peerDesc = exchange.desc[1 - device.rank];
+        const auto& opt = device.opt;
         CtxInitCfg cfg{NETWORK_OFFLINE};
         CtxInitAttr attr{};
-        attr.phyId = dev.ra.phyId;
-        attr.ub.eidIndex = here.addr.eidIndex;
-        attr.ub.eid = here.addr.eid;
+        attr.phyId = device.raConfig.phyId;
+        attr.ub.eidIndex = localDesc.addr.eidIndex;
+        attr.ub.eid = localDesc.addr.eid;
         CHECK(RaCtxInit(&cfg, &attr, &ctx));
-        src.Register(ctx, here.src, opt.blocks * opt.SrcStride());
-        dst.Register(ctx, here.dst, opt.blocks * opt.DstStride());
+        src.Register(ctx, localDesc.src, opt.blocks * opt.SrcStride());
+        dst.Register(ctx, localDesc.dst, opt.blocks * opt.DstStride());
         std::printf("[r%d] registered src/dst key bytes=%u/%u HBM process token ready\n",
-                    dev.rank, here.src.key.size, here.dst.key.size);
-        for (unsigned i = 0; i < opt.cores; ++i) {
-            auto& q = queues[i];
-            q.Create(ctx, here.jetty[i]);
-            if (i) {
-                const Queue& first = queues[0];
-                Require(q.qp.ub.id != first.qp.ub.id && q.qp.ub.sqBuffVa != first.qp.ub.sqBuffVa &&
-                        q.cq.out.bufAddr != first.cq.out.bufAddr, "cores must own distinct queue pairs");
+                    device.rank, localDesc.src.key.size, localDesc.dst.key.size);
+        for (unsigned coreIndex = 0; coreIndex < opt.cores; ++coreIndex) {
+            auto& queue = queues[coreIndex];
+            queue.Create(ctx, localDesc.jetty[coreIndex]);
+            if (coreIndex) {
+                const Queue& firstQueue = queues[0];
+                Require(queue.qp.ub.id != firstQueue.qp.ub.id &&
+                        queue.qp.ub.sqBuffVa != firstQueue.qp.ub.sqBuffVa &&
+                        queue.cq.out.bufAddr != firstQueue.cq.out.bufAddr, "cores must own distinct queue pairs");
             }
             std::printf("[r%d] jetty%u id=%u key=%u B SQ=%u x 64 CQ=%u x 64 DBs valid\n",
-                        dev.rank, i, q.qp.ub.id, q.qp.key.size, q.sqDepth, q.cqDepth);
+                        device.rank, coreIndex, queue.qp.ub.id, queue.qp.key.size, queue.sqDepth, queue.cqDepth);
         }
         exchange.phase.Wait(); // Both EIDs and local resources are available.
-        for (unsigned i = 0; i < opt.cores; ++i)
-            here.jetty[i].tpHandle = FindCtp(ctx, here.addr.eid, peer.addr.eid);
+        for (unsigned coreIndex = 0; coreIndex < opt.cores; ++coreIndex)
+            localDesc.jetty[coreIndex].tpHandle = FindCtp(ctx, localDesc.addr.eid, peerDesc.addr.eid);
         exchange.phase.Wait(); // Both sets of TP handles and PSNs are available.
-        src.Import(ctx, peer.src);
-        dst.Import(ctx, peer.dst);
-        for (unsigned i = 0; i < opt.cores; ++i) {
-            queues[i].Import(ctx, here.jetty[i], peer.jetty[i]);
-            std::printf("[r%d] jetty%u CTP/RM imported tpn=%u\n", dev.rank, i, queues[i].tpn);
+        src.Import(ctx, peerDesc.src);
+        dst.Import(ctx, peerDesc.dst);
+        for (unsigned coreIndex = 0; coreIndex < opt.cores; ++coreIndex) {
+            queues[coreIndex].Import(ctx, localDesc.jetty[coreIndex], peerDesc.jetty[coreIndex]);
+            std::printf("[r%d] jetty%u CTP/RM imported tpn=%u\n", device.rank, coreIndex,
+                        queues[coreIndex].tpn);
         }
         exchange.phase.Wait();
     }
@@ -267,14 +269,14 @@ struct Endpoint {
     void Close(Exchange& exchange)
     {
         exchange.stopped.Wait(); // Also reached after a peer abort, never during an active kernel.
-        for (auto& q : queues)
-            if (q.imported) CHECK(RaCtxQpUnimport(ctx, q.imported));
-        for (auto* seg : {&src, &dst})
-            if (seg->imported) CHECK(RaCtxRmemUnimport(ctx, seg->imported));
+        for (auto& queue : queues)
+            if (queue.imported) CHECK(RaCtxQpUnimport(ctx, queue.imported));
+        for (auto* segment : {&src, &dst})
+            if (segment->imported) CHECK(RaCtxRmemUnimport(ctx, segment->imported));
         exchange.detached.Wait();
-        for (auto& q : queues) {
-            if (q.qpHandle) CHECK(RaCtxQpDestroy(q.qpHandle));
-            if (q.cqHandle) CHECK(RaCtxCqDestroy(ctx, q.cqHandle));
+        for (auto& queue : queues) {
+            if (queue.qpHandle) CHECK(RaCtxQpDestroy(queue.qpHandle));
+            if (queue.cqHandle) CHECK(RaCtxCqDestroy(ctx, queue.cqHandle));
         }
         src.Release(ctx);
         dst.Release(ctx);
