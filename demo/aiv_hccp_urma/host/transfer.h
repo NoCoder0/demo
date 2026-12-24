@@ -1,6 +1,9 @@
 #pragma once
 #include "common/udma.h"
 #include "endpoint.h"
+#ifdef AIV_READ_BENCH
+#include "../../read_bench/read_bench.h"
+#endif
 
 namespace {
 
@@ -99,27 +102,47 @@ struct Launch {
         cfg.attrs = attrs;
         std::printf("[r0] AIV %s cores=%u blocks=%u bytes=%u batch=%u\n",
                     opt.mode.c_str(), opt.cores, opt.blocks, opt.Bytes(), opt.batch);
-        CHECK(aclrtLaunchKernelWithHostArgs(function, opt.cores, stream, &cfg, &contexts, sizeof(contexts), nullptr, 0));
+        auto launch = [&] {
+            return aclrtLaunchKernelWithHostArgs(function, opt.cores, stream, &cfg, &contexts, sizeof(contexts),
+                                                 nullptr, 0);
+        };
+#ifdef AIV_READ_BENCH
+        if (opt.mode != "read" || opt.blocks != read_bench::kBlocks || opt.batch != read_bench::kBatch)
+            read_bench::Stop("expected read, 8192 blocks, batch=128");
+        std::printf("[BENCH] EID0=%s EID1=%s\n", EidString(desc[0].addr.eid).c_str(),
+                    EidString(desc[1].addr.eid).c_str());
+        read_bench::Run("hccp", stream, opt.cores, reinterpret_cast<void*>(q[0].local), 0xa5, launch,
+                        [&](unsigned round) { CheckReport(q, opt, round, false); });
+#else
+        CHECK(launch());
         int rc = aclrtSynchronizeStreamWithTimeout(stream, 65000);
         if (rc) {
             std::fprintf(stderr, "stream sync rc=%d\n", rc);
             UnsafeToRelease("AIV sync failed");
         }
+        CheckReport(q, opt, 1, true);
+#endif
+    }
+
+    void CheckReport(const UdmaContext* q, const Options& opt, unsigned round, bool print)
+    {
+        const size_t bytes = opt.cores * sizeof(UdmaContext);
         UdmaContext result[2]{};
         if (aclrtMemcpy(result, bytes, contexts, bytes, ACL_MEMCPY_DEVICE_TO_HOST))
             UnsafeToRelease("could not read completion reports");
         bool complete = true;
         for (unsigned i = 0; i < opt.cores; ++i) {
             const auto& r = result[i].report;
-            std::printf("[core%u] status=%u head=%u tail=%u sqWrap=%u cqWrap=%u cqe=%08x maxPoll=%u\n",
-                        i, r.status, r.head, r.tail, r.head / q[i].sqDepth, r.tail / q[i].cqDepth,
-                        r.lastCqe, r.maxPoll);
+            if (print || r.status)
+                std::printf("[core%u] status=%u head=%u tail=%u sqWrap=%u cqWrap=%u cqe=%08x maxPoll=%u\n",
+                            i, r.status, r.head, r.tail, r.head / q[i].sqDepth, r.tail / q[i].cqDepth,
+                            r.lastCqe, r.maxPoll);
             if (r.status == 2)
                 std::fprintf(stderr, "[core%u] CQE status=%02x substatus=%02x\n",
                              i, r.lastCqe >> 24, (r.lastCqe >> 16) & 0xffu);
-            const uint32_t expectedTail = (q[i].count + opt.batch - 1) / opt.batch;
+            const uint32_t expectedTail = round * ((q[i].count + opt.batch - 1) / opt.batch);
             const uint32_t owner = 1u ^ (((expectedTail - 1) / q[i].cqDepth) & 1u);
-            complete &= !r.status && r.head == q[i].count && r.tail == expectedTail &&
+            complete &= !r.status && r.head == round * q[i].count && r.tail == expectedTail &&
                         (r.lastCqe >> 16) == 0 && ((r.lastCqe >> 2) & 1u) == owner;
         }
         if (!complete) UnsafeToRelease("unexpected CQE, timeout or incomplete transfer");

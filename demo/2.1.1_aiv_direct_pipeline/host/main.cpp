@@ -33,6 +33,9 @@
 #include "hccl/hccl_channel.h"
 #include "hccl/hccl_res.h"
 #include "hccl/hccl_rank_graph.h"
+#ifdef AIV_READ_BENCH
+#include "../../read_bench/read_bench.h"
+#endif
 
 #define CHECK_ACL(expr)                                                                      \
     do {                                                                                     \
@@ -169,6 +172,19 @@ static LinkPair SelectPair(HcclComm* comms, const std::vector<RankCtx>& ranks)
         for (const auto& b : links[1]) {
             if (SameEndpoint(a.srcEndpointDesc, b.dstEndpointDesc) &&
                 SameEndpoint(a.dstEndpointDesc, b.srcEndpointDesc)) {
+#ifdef AIV_READ_BENCH
+                char src[INET6_ADDRSTRLEN]{}, dst[INET6_ADDRSTRLEN]{};
+                auto format = [](const EndpointDesc& ep, char* out) {
+                    const auto& addr = ep.commAddr;
+                    const void* raw = nullptr;
+                    if (addr.type == COMM_ADDR_TYPE_IP_V6) raw = &addr.addr6;
+                    if (addr.type == COMM_ADDR_TYPE_EID) raw = addr.eid;
+                    return raw && inet_ntop(AF_INET6, raw, out, INET6_ADDRSTRLEN);
+                };
+                if (!format(a.srcEndpointDesc, src) || !format(a.dstEndpointDesc, dst))
+                    throw std::runtime_error("Expected two EIDs for benchmark");
+                std::printf("[BENCH] EID0=%s EID1=%s\n", src, dst);
+#endif
                 return {a, b};
             }
         }
@@ -247,10 +263,25 @@ static void LaunchAivKernel(RankCtx& ctx, const DirectKernelArgs& args, const st
     launchCfg.numAttrs = 3;
     launchCfg.attrs = attrs;
 
-    CHECK_ACL(aclrtLaunchKernelWithHostArgs(funcHandle, args.numBlocks, ctx.stream, &launchCfg,
-                                            const_cast<DirectKernelArgs*>(&args),
-                                            sizeof(DirectKernelArgs), nullptr, 0));
+    auto launch = [&] {
+        return aclrtLaunchKernelWithHostArgs(funcHandle, args.numBlocks, ctx.stream, &launchCfg,
+                                             const_cast<DirectKernelArgs*>(&args), sizeof(args), nullptr, 0);
+    };
+#ifdef AIV_READ_BENCH
+    if (args.blockNum != read_bench::kBlocks || args.batchBlocks != read_bench::kBatch ||
+        args.rowStride != read_bench::kStride) read_bench::Stop("expected 8192 blocks, batch=128");
+    read_bench::Run("hcomm", ctx.stream, args.numBlocks, args.dstBase, 0, launch, [&](unsigned) {
+        uint32_t report[cfg::kAivBlocks * 16]{};
+        read_bench::Check(aclrtMemcpy(report, sizeof(report), ctx.results, args.numBlocks * 64,
+                                     ACL_MEMCPY_DEVICE_TO_HOST), "HCOMM report");
+        for (unsigned i = 0; i < args.numBlocks; ++i)
+            if (report[16 * i] || report[16 * i + 1] != args.blockNum / args.numBlocks / args.batchBlocks)
+                read_bench::Stop("HCOMM status or batch count");
+    });
+#else
+    CHECK_ACL(launch());
     CHECK_ACL(aclrtSynchronizeStream(ctx.stream));
+#endif
     CHECK_ACL(aclrtBinaryUnLoad(binHandle));
 }
 

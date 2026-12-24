@@ -27,6 +27,21 @@ cid=$(docker run --rm --pull never -d --network none --security-opt no-new-privi
 trap 'docker stop -t 2 "$cid" >/dev/null' EXIT
 docker exec "$cid" mkdir -p /work/include/network
 docker cp "$headers/." "$cid:/work/include/network/"
+if [[ ${1:-} == --read-bench ]]; then
+    for dir in aiv_hccp_urma 2.1.1_aiv_direct_pipeline read_bench; do
+        docker exec "$cid" mkdir -p "/work/$dir"
+    done
+    for item in aiv_hccp_urma/{host,kernel,common,Makefile} 2.1.1_aiv_direct_pipeline/{host,kernel,Makefile} \
+                read_bench/{run.sh,read_bench.h,summarize.py}; do
+        docker cp "../$item" "$cid:/work/${item%/*}/"
+    done
+    docker exec -e EID0="${EID0:-}" -e EID1="${EID1:-}" -e AIV_WARMUP -e AIV_SAMPLES \
+        "$cid" /bin/bash --noprofile --norc read_bench/run.sh
+    if [[ -n ${BENCH_CSV:-} ]]; then
+        docker cp "$cid:/work/results/samples.csv" "$BENCH_CSV"
+    fi
+    exit 0
+fi
 for item in host kernel common Makefile validate.sh; do
     docker cp "$item" "$cid:/work/"
 done

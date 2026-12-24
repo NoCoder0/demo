@@ -1,5 +1,7 @@
 # AIV Demo
 
+[HCCP 与 HCOMM 双卡 READ 性能对比](demo/read_bench/README.md) 在同一对设备上测试单核和双核各读 8192 个 656 B 块的耗时和有效带宽，另用三组对照实验分析 WQE 组装和等待方式的影响。
+
 [独立 HCCP 双卡 READ / WRITE](demo/aiv_hccp_urma/README.md) 在 vLLM 容器中用 `libra` 建立双端 CTP/RM 连接。rank0 的 AIV 直接构造 WQE、提交 Doorbell、检查 CQE，支持 4 KiB 单条和双核 8192 块的读写校验。运行前请核对设备映射和 EID。
 
 [DynamicIO 2.1.1 双卡 AIV 直驱 URMA 示例](demo/2.1.1_aiv_direct_pipeline/README.md) 演示如何用 HCOMM 建立两条 UB_CTP 通道，在 rank0 的 AIV 核上分批读取 rank1 的离散设备内存。

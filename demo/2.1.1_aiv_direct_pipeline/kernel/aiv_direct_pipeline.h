@@ -13,6 +13,11 @@ namespace Direct {
 
 constexpr uint32_t kBlockBytes = 656;
 constexpr uint32_t kBatchBlocks = 128;
+#ifdef AIV_BENCH_DRAIN_EACH
+constexpr bool kDrainEach = true;
+#else
+constexpr bool kDrainEach = false;
+#endif
 constexpr uint32_t kBatchBufBytes = kBatchBlocks * 64; // 一个单 SGE READ 占 1 WQEBB
 inline constexpr AscendC::UrmaWqeEntry MID_READ_CFG  = {.odr = 5, .fence = 0, .se = 0, .cqe = 0, .inlineEn = 0};
 inline constexpr AscendC::UrmaWqeEntry LAST_READ_CFG = {.odr = 6, .fence = 1, .se = 0, .cqe = 1, .inlineEn = 0};
@@ -49,7 +54,7 @@ public:
             pendingSq += count;
             ++pendingCq;
             // 末条带 fence 和 CQE。给下一批留出空间，正常大队列只在末尾等待一次。
-            if (start == end || pendingSq + batch >= sqDepth || pendingCq + 1 >= cqDepth) {
+            if (kDrainEach || start == end || pendingSq + batch >= sqDepth || pendingCq + 1 >= cqDepth) {
                 int32_t ret = hcomm_.Drain(handle); // 批次重载直接复用 WQE 缓冲读取 CQE
                 if (ret) return ret;
                 pendingSq = 0;

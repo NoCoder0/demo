@@ -134,12 +134,20 @@ struct Queue {
 
     void Create(void* ctx, JettyDesc& desc)
     {
+#ifdef AIV_BENCH_DEFER
+        cq.in.depth = 32768; // Match the HCOMM benchmark ring capacities.
+#else
         cq.in.depth = 64;
+#endif
         cq.in.ub.mode = JFC_MODE_USER_CTL_NORMAL;
         CHECK(RaCtxCqCreate(ctx, &cq, &cqHandle));
         QpCreateAttr attr{};
         attr.scqHandle = attr.rcqHandle = attr.srqHandle = cqHandle;
+#ifdef AIV_BENCH_DEFER
+        attr.sqDepth = 8192;
+#else
         attr.sqDepth = 128;
+#endif
         attr.rqDepth = 64;
         attr.transportMode = CONN_RM;
         attr.ub.mode = JETTY_MODE_USER_CTL_NORMAL;
