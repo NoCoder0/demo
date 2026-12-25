@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Run inside the disposable container, using the same CANN installation for all builds.
 set -eo pipefail
+[[ $# == 2 && -n $1 && -n $2 ]] || { echo "Usage: bash read_bench/run.sh EID0 EID1" >&2; exit 2; }
+eid0=$1
+eid1=$2
 source /usr/local/Ascend/cann-9.2.1/set_env.sh
 set -u
 umask 077
@@ -41,7 +44,7 @@ run() {
             cmd=(./dynamicio_demo "./$obj" 0 1 "$cores" 8192) ;;
         hccp|hccp_ub|hccp_defer)
             if [[ $mode == hccp ]]; then dir=$ra; fi
-            cmd=(./udma_demo read 0 1 "$cores" 8192 128) ;;
+            cmd=(./udma_demo read 0 1 "$eid0" "$eid1" "$cores" 8192 128) ;;
         *) exit 2 ;;
     esac
     echo "Running $mode with $cores core(s), round $round"

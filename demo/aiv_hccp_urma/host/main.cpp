@@ -8,8 +8,13 @@ bool Worker(int rank, const Options& opt, Exchange& exchange)
     Launch launch;
     bool success = false;
     try {
-        exchange.desc[rank].addr = device.Open();
-        if (opt.mode != "list") {
+        device.Open();
+        const auto entries = device.EnumerateEids();
+        if (opt.mode == "list") {
+            device.PrintEids(entries);
+        } else {
+            exchange.desc[rank].addr = device.LookupEid(entries);
+            exchange.phase.Wait(); // Validate both manual EIDs before either worker opens an RA context.
             endpoint.Connect(device, exchange);
             if (opt.mode != "link") Transfer(device, exchange, endpoint, launch);
         }

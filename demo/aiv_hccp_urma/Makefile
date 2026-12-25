@@ -20,7 +20,8 @@ KERNEL_FLAGS := -x cce -std=c++17 -O2 --cce-aicore-arch=$(AICORE_ARCH) --cce-aic
                 -I$(ASC)/impl/basic_api -I$(ASC)/include/utils
 
 DEVICES ?= 0 1
-.PHONY: all list link-only run check clean
+EID_ARGS = $(if $(filter 2,$(words $(EIDS))),$(EIDS),$(error Pass both addresses with EIDS="EID0 EID1"))
+.PHONY: all list link-only run check-eid check clean
 all: udma_demo udma.o
 
 udma_demo: host/main.cpp $(wildcard host/*.h) $(wildcard common/*.h) Makefile
@@ -34,13 +35,18 @@ list: udma_demo
 	./udma_demo list $(DEVICES)
 
 link-only: udma_demo
-	./udma_demo link $(DEVICES)
+	./udma_demo link $(DEVICES) $(EID_ARGS)
 
 run: all
-	./udma_demo read $(DEVICES) 2 8192 128
+	./udma_demo read $(DEVICES) $(EID_ARGS) 2 8192 128
 
-check: all
-	bash validate.sh $(DEVICES)
+check-eid:
+	@set -e; test_dir=$$(mktemp -d); trap 'rm -f "$$test_dir/check"; rmdir "$$test_dir"' EXIT; \
+	$(CXX) $(HOST_FLAGS) tests/eid_args_test.cpp -o "$$test_dir/check"; \
+	"$$test_dir/check"
+
+check: all check-eid
+	bash validate.sh $(DEVICES) $(EID_ARGS)
 
 clean:
 	rm -f udma_demo udma.o udma.o.tmp.o

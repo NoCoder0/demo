@@ -12,8 +12,7 @@ namespace {
 // Only descriptors cross the rendezvous. Each worker retains its own RA handles.
 struct Region {
     uint64_t va, size;
-    MemKey key;
-    uint32_t tid, token; // Remote access to device HBM uses the process token.
+    uint32_t tid, token; // Remote segment credentials in WQE format.
 };
 
 struct JettyDesc {
@@ -74,55 +73,30 @@ struct Exchange {
     Rendezvous phase, stopped, detached;
 };
 
-struct Segment {
-    void *base = nullptr, *local = nullptr, *tokenHandle = nullptr, *imported = nullptr;
+struct HbmBuffer {
+    void* base = nullptr;
 
-    void Register(void* ctx, Region& region, uint64_t bytes)
+    void Allocate(Region& region, uint64_t bytes)
     {
-        // Keep all registered pages within this allocation, including its last page.
+        // Keep the aligned range and its end guard inside the ACL allocation.
         constexpr uint64_t pageMask = 4095;
         region.size = (bytes + 64 + pageMask) & ~pageMask; // reserve an end guard even for 4 KiB transfers
         CHECK(aclrtMalloc(&base, region.size + pageMask, ACL_MEM_MALLOC_HUGE_ONLY));
         region.va = (reinterpret_cast<uint64_t>(base) + pageMask) & ~pageMask;
 
-        HccpTokenId tokenId{};
-        CHECK(RaCtxTokenIdAlloc(ctx, &tokenId, &tokenHandle));
-        MrRegInfoT registration{};
-        registration.in.mem = {region.va, region.size};
-        auto& ub = registration.in.ub;
-        ub.flags.bs.tokenPolicy = MEM_SEG_TOKEN_PLAIN_TEXT;
-        ub.flags.bs.tokenIdValid = 1;
-        ub.flags.bs.nonPin = 1;
-        ub.flags.bs.access = MEM_SEG_ACCESS_READ | MEM_SEG_ACCESS_WRITE;
-        ub.tokenIdHandle = tokenHandle;
-        ub.tokenValue = std::random_device{}();
-        CHECK(RaCtxLmemRegister(ctx, &registration, &local));
-        region.key = registration.out.key;
-        Require(region.key.size <= sizeof(region.key.value), "bad memory key length");
-
+        // SVM already manages the HBM segment. Query each range on its owning device.
         rtMemUbTokenInfo processToken{region.va, region.size, 0, 0};
         CHECK(rtUbDevQueryInfo(QUERY_PROCESS_TOKEN, &processToken));
-        // Raw RTS encoding, unlike hcomm's RtsUbDevQueryInfo wrapper.
+        // Convert the raw Runtime ID to the C310 WQE TID exactly once.
         region.tid = processToken.tokenId >> 8;
         region.token = processToken.tokenValue;
         Require(region.tid <= 0xfffff, "HBM token ID exceeds WQE field");
     }
 
-    void Import(void* ctx, const Region& peer)
+    void Release()
     {
-        if (!peer.key.size) return;
-        MrImportInfoT importInfo{};
-        importInfo.in.key = peer.key;
-        importInfo.in.ub.flags.bs.access = MEM_SEG_ACCESS_READ | MEM_SEG_ACCESS_WRITE;
-        importInfo.in.ub.tokenValue = peer.token;
-        CHECK(RaCtxRmemImport(ctx, &importInfo, &imported));
-    }
-
-    void Release(void* ctx)
-    {
-        if (local) CHECK(RaCtxLmemUnregister(ctx, local));
-        if (tokenHandle) CHECK(RaCtxTokenIdFree(ctx, tokenHandle));
         if (base) CHECK(aclrtFree(base));
+        base = nullptr;
     }
 };
 
@@ -222,7 +196,7 @@ uint64_t FindCtp(void* ctx, HccpEid local, HccpEid peer)
 
 struct Endpoint {
     void* ctx = nullptr;
-    Segment src{}, dst{};
+    HbmBuffer src{}, dst{};
     Queue queues[2]{};
 
     void Connect(Device& device, Exchange& exchange)
@@ -236,10 +210,9 @@ struct Endpoint {
         attr.ub.eidIndex = localDesc.addr.eidIndex;
         attr.ub.eid = localDesc.addr.eid;
         CHECK(RaCtxInit(&cfg, &attr, &ctx));
-        src.Register(ctx, localDesc.src, opt.blocks * opt.SrcStride());
-        dst.Register(ctx, localDesc.dst, opt.blocks * opt.DstStride());
-        std::printf("[r%d] registered src/dst key bytes=%u/%u HBM process token ready\n",
-                    device.rank, localDesc.src.key.size, localDesc.dst.key.size);
+        src.Allocate(localDesc.src, opt.blocks * opt.SrcStride());
+        dst.Allocate(localDesc.dst, opt.blocks * opt.DstStride());
+        std::printf("[r%d] HBM src/dst SVM process tokens ready\n", device.rank);
         for (unsigned coreIndex = 0; coreIndex < opt.cores; ++coreIndex) {
             auto& queue = queues[coreIndex];
             queue.Create(ctx, localDesc.jetty[coreIndex]);
@@ -256,8 +229,6 @@ struct Endpoint {
         for (unsigned coreIndex = 0; coreIndex < opt.cores; ++coreIndex)
             localDesc.jetty[coreIndex].tpHandle = FindCtp(ctx, localDesc.addr.eid, peerDesc.addr.eid);
         exchange.phase.Wait(); // Both sets of TP handles and PSNs are available.
-        src.Import(ctx, peerDesc.src);
-        dst.Import(ctx, peerDesc.dst);
         for (unsigned coreIndex = 0; coreIndex < opt.cores; ++coreIndex) {
             queues[coreIndex].Import(ctx, localDesc.jetty[coreIndex], peerDesc.jetty[coreIndex]);
             std::printf("[r%d] jetty%u CTP/RM imported tpn=%u\n", device.rank, coreIndex,
@@ -271,15 +242,13 @@ struct Endpoint {
         exchange.stopped.Wait(); // Also reached after a peer abort, never during an active kernel.
         for (auto& queue : queues)
             if (queue.imported) CHECK(RaCtxQpUnimport(ctx, queue.imported));
-        for (auto* segment : {&src, &dst})
-            if (segment->imported) CHECK(RaCtxRmemUnimport(ctx, segment->imported));
-        exchange.detached.Wait();
+        exchange.detached.Wait(); // Both ranks have released their peer Jetty handles.
         for (auto& queue : queues) {
             if (queue.qpHandle) CHECK(RaCtxQpDestroy(queue.qpHandle));
             if (queue.cqHandle) CHECK(RaCtxCqDestroy(ctx, queue.cqHandle));
         }
-        src.Release(ctx);
-        dst.Release(ctx);
+        src.Release();
+        dst.Release();
         if (ctx) CHECK(RaCtxDeinit(ctx));
     }
 };

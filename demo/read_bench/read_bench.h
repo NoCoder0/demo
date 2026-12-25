@@ -1,9 +1,11 @@
 #pragma once
 
 #include <arpa/inet.h>
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <thread>
 #include <vector>
 #include "acl/acl.h"
 
@@ -41,6 +43,7 @@ unsigned Run(const char* path, aclrtStream stream, unsigned cores, void* dst, ui
 {
     const unsigned warmup = Count("AIV_WARMUP", 10);
     const unsigned samples = Count("AIV_SAMPLES", 100);
+    const unsigned gapMs = Count("AIV_GAP_MS", 0);
     std::vector<uint8_t> expected(kBlocks * kStride, padding), got(expected.size());
     for (unsigned i = 0; i < kBlocks; ++i)
         for (unsigned j = 0; j < kBytes; ++j)
@@ -51,6 +54,7 @@ unsigned Run(const char* path, aclrtStream stream, unsigned cores, void* dst, ui
     std::printf("[BENCH] path=%s cores=%u warmup=%u samples=%u bytes=%u\n",
                 path, cores, warmup, samples, kPayload);
     for (unsigned i = 1; i <= warmup + samples; ++i) {
+        if (gapMs && i > 1) std::this_thread::sleep_for(std::chrono::milliseconds(gapMs));
         Check(aclrtMemset(dst, expected.size(), padding, expected.size()), "reset destination");
         Check(aclrtRecordEvent(start, stream), "record start");
         Check(launch(), "launch");

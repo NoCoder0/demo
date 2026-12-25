@@ -30,10 +30,13 @@ Ascend 950DT 物理卡 0、1，CANN 9.2.1，`vllm-ascend:v0.34.0rc1-a5-openeuler
 ```bash
 # 如已提供 demo/aiv_hccp_urma/include/network，可省略 HCCP_INC
 export HCCP_INC=/path/to/hcomm/src/base_comm/resources/hccp/inc/network
-BENCH_CSV="$PWD/read-samples.csv" bash demo/aiv_hccp_urma/container.sh --read-bench
+# 这里使用实测物理卡 0、1 的 EID。换卡后先核对本机地址列表。
+bash demo/aiv_hccp_urma/container.sh ./udma_demo list 0 1
+BENCH_CSV="$PWD/read-samples.csv" bash demo/aiv_hccp_urma/container.sh --read-bench \
+    ::47:500:10:0:df66:1800 ::47:500:10:0:df66:3801
 ```
 
-只有指定 `--read-bench` 才会构建对照版本。编译与执行在同一个临时容器中进行，退出后容器自动删除。可用环境变量 `AIV_WARMUP`、`AIV_SAMPLES` 设置各组预热和计时次数，各允许 1 到 1000。CSV 路径建议使用绝对路径。若只需要终端汇总，省略 `BENCH_CSV`。原有 `make run` 行为不变。
+`--read-bench EID0 EID1` 把手工指定的地址按 rank 顺序传给全部 HCCP 测试。HCOMM 对照保持原有 RankGraph 选路，汇总程序会核对两条路径的 EID 是否一致。编译与执行在同一个临时容器中进行，退出后容器自动删除。可用环境变量 `AIV_WARMUP`、`AIV_SAMPLES` 设置各组预热和计时次数，各允许 1 到 1000。CSV 路径建议使用绝对路径。若只需要终端汇总，省略 `BENCH_CSV`。
 
 ## 计时与校验
 

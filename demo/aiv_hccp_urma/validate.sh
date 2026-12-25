@@ -2,8 +2,11 @@
 # Run from the build directory inside the test container.
 set -euo pipefail
 umask 077
-dev0=${1:-0}
-dev1=${2:-1}
+[[ $# == 4 && -n ${3:-} && -n ${4:-} ]] || { echo "Usage: bash validate.sh DEV0 DEV1 EID0 EID1" >&2; exit 2; }
+dev0=$1
+dev1=$2
+eid0=$3
+eid1=$4
 [[ $dev0 =~ ^[0-9]+$ && $dev1 =~ ^[0-9]+$ && $dev0 != "$dev1" ]] || exit 2
 mkdir -p results
 out=$(mktemp -d results/run.XXXXXXXX)
@@ -26,15 +29,28 @@ run() {
     shift 2
     idle
     echo "[$name] $mode $dev0 $dev1 $*"
-    local opts=()
+    local opts=() args=("$mode" "$dev0" "$dev1")
+    if [[ $mode != list ]]; then args+=("$eid0" "$eid1"); fi
     if [[ $name == p5-write8192 ]]; then
         opts=(LD_DEBUG=libs LD_DEBUG_OUTPUT="$PWD/$out/loader")
     fi
-    timeout -k 8 100 env "${opts[@]}" ./udma_demo "$mode" "$dev0" "$dev1" "$@" > "$out/$name.log" 2>&1 ||
+    timeout -k 8 100 env "${opts[@]}" ./udma_demo "${args[@]}" "$@" > "$out/$name.log" 2>&1 ||
         { cat "$out/$name.log"; exit 1; }
     grep -E '^\[PASS|^\[core|target HBM|EID count|CTP/RM imported' "$out/$name.log"
     grep -q '^\[PASS\]' "$out/$name.log"
 }
+
+# Check the demo's own imports. The driver and libra can still use URMA internally.
+readelf --dyn-syms --wide ./udma_demo |
+    awk '$7 == "UND" && NF >= 8 {sub(/@.*/, "", $8); print $8}' |
+    sort -u > "$out/imports.txt"
+grep -qx rtUbDevQueryInfo "$out/imports.txt"
+grep -qx RaCtxQpImport "$out/imports.txt"
+if grep -E '^RaCtx(TokenId|Lmem|Rmem)' "$out/imports.txt"; then
+    echo 'Unexpected HCCP memory registration or import API' >&2
+    exit 1
+fi
+echo '[PASS] SVM token query and Jetty import, no HCCP memory APIs'
 
 run p0 list
 run p1 link

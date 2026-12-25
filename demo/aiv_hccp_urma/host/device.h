@@ -1,5 +1,6 @@
 #pragma once
 
+#include <arpa/inet.h>
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -42,7 +43,7 @@ struct Options {
     std::string mode;
     int device[2];
     unsigned cores = 1, blocks = 1, batch = 1;
-    std::string eid[2];
+    HccpEid eid[2]{};
     bool Page() const { return mode == "read4k" || mode == "write4k"; }
     bool Write() const { return mode == "write4k" || mode == "write"; }
     unsigned Bytes() const { return Page() ? 4096 : 656; }
@@ -50,25 +51,30 @@ struct Options {
     unsigned DstStride() const { return Page() ? 4096 : 1024; }
 };
 
-Options Parse(int argc, char** argv)
+Options Parse(int argc, const char* const* argv)
 {
-    Require(argc >= 4 && argc <= 7,
-            "usage: udma_demo list|link|read4k|write4k|read|write dev0 dev1 [cores [blocks [batch]]]");
+    constexpr auto usage =
+        "usage: udma_demo list DEV0 DEV1\n"
+        "       udma_demo link DEV0 DEV1 EID0 EID1 [CORES]\n"
+        "       udma_demo read4k|write4k DEV0 DEV1 EID0 EID1\n"
+        "       udma_demo read|write DEV0 DEV1 EID0 EID1 [CORES [BLOCKS [BATCH]]]";
+    Require(argc >= 4 && argc <= 9, usage);
     Options opt{};
     opt.mode = argv[1];
     opt.device[0] = Number(argv[2], 0, 65535);
     opt.device[1] = Number(argv[3], 0, 65535);
     Require(opt.device[0] != opt.device[1], "two distinct devices required");
-    Require(opt.mode == "list" || opt.mode == "link" || opt.Page() ||
-            opt.mode == "read" || opt.mode == "write", "invalid mode");
-    Require(opt.mode != "list" || argc == 4, "list only needs device IDs");
-    Require(opt.mode != "link" || argc <= 5, "link only accepts an optional core count");
-    if (argc > 4) opt.cores = Number(argv[4], 1, 2);
-    opt.blocks = argc > 5 ? Number(argv[5], opt.cores, 8192) : opt.cores;
-    if (argc > 6) opt.batch = Number(argv[6], 1, 128);
-    Require(!opt.Page() || argc == 4, "4K mode uses a single WQE");
-    if (auto* eidOverride = std::getenv("EID0")) opt.eid[0] = eidOverride;
-    if (auto* eidOverride = std::getenv("EID1")) opt.eid[1] = eidOverride;
+    if (opt.mode == "list") {
+        Require(argc == 4, usage);
+        return opt;
+    }
+    Require(opt.mode == "link" || opt.Page() || opt.mode == "read" || opt.mode == "write", usage);
+    Require(argc >= 6 && (!opt.Page() || argc == 6) && (opt.mode != "link" || argc <= 7), usage);
+    Require(inet_pton(AF_INET6, argv[4], opt.eid[0].raw) == 1, "invalid EID0, expected an IPv6 address");
+    Require(inet_pton(AF_INET6, argv[5], opt.eid[1].raw) == 1, "invalid EID1, expected an IPv6 address");
+    if (argc > 6) opt.cores = Number(argv[6], 1, 2);
+    opt.blocks = argc > 7 ? Number(argv[7], opt.cores, 8192) : opt.cores;
+    if (argc > 8) opt.batch = Number(argv[8], 1, 128);
     return opt;
 }
 
@@ -85,7 +91,7 @@ struct Device {
     bool bound = false, service = false, started = false;
     RaInitConfig raConfig{};
 
-    HccpDevEidInfo Open()
+    void Open()
     {
         CHECK(aclrtSetDevice(opt.device[rank]));
         bound = true;
@@ -108,7 +114,10 @@ struct Device {
             std::this_thread::sleep_for(50ms);
         Check(rc, "RaInit");
         started = true;
+    }
 
+    std::vector<HccpDevEidInfo> EnumerateEids() const
+    {
         unsigned eidCount = 0;
         RaInfo raInfo{NETWORK_OFFLINE, raConfig.phyId};
         CHECK(RaGetDevEidInfoNum(raInfo, &eidCount));
@@ -116,37 +125,33 @@ struct Device {
         std::vector<HccpDevEidInfo> eidEntries(eidCount);
         CHECK(RaGetDevEidInfoList(raInfo, eidEntries.data(), &eidCount));
         Require(eidCount && eidCount <= eidEntries.size(), "invalid EID list");
+        eidEntries.resize(eidCount);
+        return eidEntries;
+    }
 
-        const auto& requestedEidText = opt.eid[rank];
-        HccpEid requestedEid{};
-        if (opt.mode != "list" && !requestedEidText.empty()) {
-            Require(inet_pton(AF_INET6, requestedEidText.c_str(), requestedEid.raw) == 1, "invalid EID override");
+    void PrintEids(const std::vector<HccpDevEidInfo>& entries) const
+    {
+        for (const auto& entry : entries) {
+            std::printf("[r%d] %.*s index=%u eid=%s type=%u die=%u\n", rank, int(sizeof(entry.name)),
+                        entry.name, entry.eidIndex, EidString(entry.eid).c_str(), entry.type, entry.dieId);
         }
-        unsigned selectedEntryIndex = eidCount;
-        for (unsigned entryIndex = 0; entryIndex < eidCount; ++entryIndex) {
-            const auto& candidate = eidEntries[entryIndex];
-            if (opt.mode == "list")
-                std::printf("[r%d] %.*s index=%u eid=%s type=%u die=%u\n", rank, int(sizeof(candidate.name)),
-                            candidate.name, candidate.eidIndex, EidString(candidate.eid).c_str(),
-                            candidate.type, candidate.dieId);
-            // The tested 950DT pair used port d1e5, index 2. A successful
-            // CTP import alone cannot establish that an arbitrary EID supports HBM DMA.
-            const std::string portName(candidate.name, strnlen(candidate.name, sizeof(candidate.name)));
-            const bool matchesPreset = candidate.dieId == 1 && candidate.eidIndex == 2 &&
-                                       portName.size() >= 4 && portName.compare(portName.size() - 4, 4, "d1e5") == 0;
-            if (requestedEidText.empty() ? matchesPreset : !std::memcmp(candidate.eid.raw, requestedEid.raw, 16)) {
-                selectedEntryIndex = entryIndex;
-            }
+        std::printf("[r%d] EID count=%zu\n", rank, entries.size());
+    }
+
+    HccpDevEidInfo LookupEid(const std::vector<HccpDevEidInfo>& entries) const
+    {
+        const auto& requested = opt.eid[rank];
+        const HccpDevEidInfo* match = nullptr;
+        for (const auto& entry : entries) {
+            if (std::memcmp(entry.eid.raw, requested.raw, sizeof(requested.raw)) != 0) continue;
+            if (match) throw std::runtime_error("ambiguous EID " + EidString(requested));
+            match = &entry;
         }
-        if (opt.mode == "list") {
-            std::printf("[r%d] EID count=%u\n", rank, eidCount);
-            return {};
-        }
-        Require(selectedEntryIndex < eidCount, "EID unavailable, run list and set EID0 and EID1");
-        const auto& selectedEntry = eidEntries[selectedEntryIndex];
-        std::printf("[r%d] selected EID=%s index=%u of %u\n", rank,
-                    EidString(selectedEntry.eid).c_str(), selectedEntry.eidIndex, eidCount);
-        return selectedEntry;
+        if (!match) throw std::runtime_error("EID " + EidString(requested) + " not found on physical device " +
+                                             std::to_string(raConfig.phyId) + ", run list to check addresses");
+        std::printf("[r%d] EID=%s index=%u physical=%u device=%.*s\n", rank, EidString(requested).c_str(),
+                    match->eidIndex, raConfig.phyId, int(sizeof(match->name)), match->name);
+        return *match; // RaCtxInit needs the device-local index from the same record.
     }
 
     void Close()
