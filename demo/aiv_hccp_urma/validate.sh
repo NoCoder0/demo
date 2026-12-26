@@ -38,6 +38,9 @@ run() {
         { cat "$out/$name.log"; exit 1; }
     grep -E '^\[PASS|^\[core|target HBM|EID count|CTP/RM imported' "$out/$name.log"
     grep -q '^\[PASS\]' "$out/$name.log"
+    if [[ $mode != list ]]; then
+        grep -q 'SQ=32768 x 64 CQ=32768 x 64' "$out/$name.log"
+    fi
 }
 
 # Check the demo's own imports. The driver and libra can still use URMA internally.
@@ -58,8 +61,8 @@ run p2 read4k
 run p3 write4k
 run p4-tail read 1 513 128
 run p4-full read 1 8192 128
-run p4-wrap read 1 8192 32
-run p4-straddle write 1 8192 31
+run p4-batch32 read 1 8192 32
+run p4-batch31 write 1 8192 31
 run p5-read513 read 2 513 128
 run p5-read8192 read 2 8192 128
 run p5-write513 write 2 513 128

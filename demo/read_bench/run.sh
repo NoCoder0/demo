@@ -15,18 +15,18 @@ comm=2.1.1_aiv_direct_pipeline
 ra=aiv_hccp_urma
 build() {
     make -s -B -j2 -C "$1" HCCP_INC=/work/include/network \
-        CXX="g++ -DAIV_READ_BENCH $2" CCEC="$ASCEND_HOME_PATH/bin/ccec $3"
+        CXX="g++ -DAIV_READ_BENCH" CCEC="$ASCEND_HOME_PATH/bin/ccec $2"
 }
-build "$comm" "" ""
-build "$ra" "" ""
+build "$comm" ""
+build "$ra" "-DAIV_BENCH_DRAIN_EACH"
 make -s -B -C "$comm" KERNEL_OBJ=hcomm_drain.o \
     CCEC="$ASCEND_HOME_PATH/bin/ccec -DAIV_BENCH_DRAIN_EACH" hcomm_drain.o
 for variant in hccp_ub hccp_defer; do
     mkdir -p "$variant"
     cp -r "$ra"/{Makefile,host,kernel,common} "$variant/"
 done
-build hccp_ub "" "-DAIV_BENCH_UB"
-build hccp_defer "-DAIV_BENCH_DEFER" "-DAIV_BENCH_UB -DAIV_BENCH_DEFER"
+build hccp_ub "-DAIV_BENCH_UB -DAIV_BENCH_DRAIN_EACH"
+build hccp_defer "-DAIV_BENCH_UB"
 
 run() {
     local mode=$1 cores=$2 round=$3

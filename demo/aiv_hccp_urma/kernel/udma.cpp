@@ -2,6 +2,13 @@
 #include "common/udma.h"
 
 namespace {
+// Only the per-batch controls in read_bench override the normal drain policy.
+#ifdef AIV_BENCH_DRAIN_EACH
+constexpr bool kDrainEach = true;
+#else
+constexpr bool kDrainEach = false;
+#endif
+
 __aicore__ inline void FlushLine(uint64_t address)
 {
     AscendC::GlobalTensor<uint64_t> line;
@@ -107,10 +114,8 @@ class Udma {
         if (!context.batch || context.batch >= context.sqDepth || !context.count ||
             lastBlockIndex * context.localStride + context.bytes > context.localBytes ||
             lastBlockIndex * context.remoteStride + context.bytes > context.remoteBytes) return 3;
-#ifdef AIV_BENCH_DEFER
         const uint32_t completions = (context.count + context.batch - 1) / context.batch;
         if (context.count >= context.sqDepth || completions >= context.cqDepth) return 3;
-#endif
         // Payload stays in HBM. This AIV never loads/stores it through its D-cache.
         for (uint32_t submittedBlocks = 0; submittedBlocks < context.count;) {
             uint32_t batchSize = context.count - submittedBlocks;
@@ -121,19 +126,19 @@ class Udma {
                 else ReadNbi(blockIndex, batchOffset + 1 == batchSize);
             }
             Commit();
-#ifndef AIV_BENCH_DEFER
-            uint32_t rc = Wait();
-            if (rc) return rc;
-#endif
+            if constexpr (kDrainEach) {
+                uint32_t rc = Wait();
+                if (rc) return rc;
+            }
             submittedBlocks += batchSize;
         }
-#ifdef AIV_BENCH_DEFER
-        // All batches fit. Retire every signalled CQE before publishing the final CQ consumer.
-        for (uint32_t completionIndex = 0; completionIndex < completions; ++completionIndex) {
-            uint32_t rc = Wait(completionIndex + 1 == completions);
-            if (rc) return rc;
+        if constexpr (!kDrainEach) {
+            // Retire every signalled CQE before publishing the final CQ consumer.
+            for (uint32_t completionIndex = 0; completionIndex < completions; ++completionIndex) {
+                uint32_t rc = Wait(completionIndex + 1 == completions);
+                if (rc) return rc;
+            }
         }
-#endif
         return 0;
     }
 

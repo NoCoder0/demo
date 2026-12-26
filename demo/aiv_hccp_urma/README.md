@@ -81,16 +81,20 @@ make check DEVICES="0 1" EIDS="$eid0 $eid1"
 
 1. `host/device.h` 在各自线程执行 `aclrtSetDevice`，用 `aclrtGetPhyDevIdByLogicDevId` 转为物理 ID。调用 `rtOpenNetService` 并传入 `--hdcType=18`，再执行异步 HDC 已开启的 `RaInit`。省略前一步时实测 `RaInit` 返回 128000，日志中设备进程 PID 查询失败。容器缺少 HDC 所需的 UB 设备或 UMMU 设备时，失败更早，`aclrtSetDevice` 返回 507033。
 2. [HbmBuffer::Allocate](host/endpoint.h) 在 `RaCtxInit` 后用 `aclrtMalloc` 分配源区和目标区，按 4 KiB 对齐并预留尾部哨兵。对每个区间的 VA 和长度调用 `rtUbDevQueryInfo(QUERY_PROCESS_TOKEN)`，将返回的原始 `tokenId` 右移 8 位一次，检查能放入 WQE 的 20 位 TID 字段，保留同次查询的 `tokenValue`。查询失败即终止建链，不回退到 HCCP 显式注册。该路径要求 SVM 已为相应区间提供可用的 UB 访问凭据，不能直接套用于普通 Host 内存。
-3. 两端按核创建 `JFC_MODE_USER_CTL_NORMAL` 和 `JETTY_MODE_USER_CTL_NORMAL`，使用 `CONN_RM`、共享 JFR。检查 SQ、CQ、SQ DB、CQ 软件 DB 的地址与对齐及返回的 64 B WQEBB/CQE 大小。该接口未单独返回新的容量字段。用 128 个 WR × 4 推算 SQ 为 512 个 WQEBB，CQ 请求 64 个 CQE，以跨圈读写验证这组参数。
+3. 两端按核创建 `JFC_MODE_USER_CTL_NORMAL` 和 `JETTY_MODE_USER_CTL_NORMAL`，使用 `CONN_RM`、共享 JFR。检查 SQ、CQ、SQ DB、CQ 软件 DB 的地址与对齐及返回的 64 B WQEBB/CQE 大小。`Queue::Create` 固定申请 8192 个 SQ WR 和 32768 个 CQE。按当前 ABI 每个 WR 预留 4 个 WQEBB，SQ 容量为 32768 个 WQEBB。RQ 深度为 64。
 4. 同进程的 `EndpointDesc` 保存 EID、源和目标 `Region`、Jetty key 和长度、Jetty token、PSN、TP handle。双方分别以本端、对端的顺序做 `RaGetTpInfoListAsync`，轮询 `RaGetAsyncReqResult`，超时为 10 秒。交换结果后各自调用 `RaCtxQpImport`，只导入对端 Jetty，使用显式导入、明文 token 策略、CTP、tag 0。发送 PSN 来自本端，接收 PSN 来自对端。保存各自返回的 TPN。
-5. `host/transfer.h` 向 rank0 下发 `common/udma.h` 定义的每核 192 B 上下文，远端 EID 的 16 字节整体逆序。`kernel/udma.cpp` 按 64 B 单 SGE 写 SQ，READ 操作码为 6，WRITE 为 3。每批中间项 ODR 5，末项 ODR 6 并设置 fence 和 CQE 位。逐条清理 SQ 缓存行，再用 `st_dev` 发布 SQ head。轮询时使 CQE 缓存行失效，核对 owner、status 和 substatus，再更新 CQ DB。SQ、CQ 各按自己的深度翻转 owner。每批等待一次，最多轮询 100 万次。AIV 不通过数据缓存访问载荷。
+5. `host/transfer.h` 向 rank0 下发 `common/udma.h` 定义的每核 192 B 上下文，远端 EID 的 16 字节整体逆序。`kernel/udma.cpp` 按 64 B 单 SGE 写 SQ，READ 操作码为 6，WRITE 为 3。每批中间项 ODR 5，末项 ODR 6 并设置 fence 和 CQE 位。逐条清理 SQ 缓存行，每批用 `st_dev` 发布 SQ head。每核提交完自己的所有批次后，再逐个轮询 CQE，核对 owner、status 和 substatus，最后只更新一次 CQ DB。每个 CQE 最多轮询 100 万次。例如单核 8192 块、每批 128 条时，提交 64 批，收齐 64 个 CQE。AIV 不通过数据缓存访问载荷。
 6. 两端同步后分别从各自设备回读完整源区、目标区，逐字节检查块号高低位、内容、间隙和尾部哨兵。Host 还核对每核发出条数、完成数和最后一个 CQE 的 owner。正常退出时双方先解除对端 Jetty 导入，汇合后销毁 Jetty 和 JFC，用 `aclrtFree` 释放原始 HBM 分配，再关闭 RA 和网络服务并解除本进程的设备引用。普通失败会唤醒对端。异步查询或 DMA 完成情况无法确认时进程以 2 退出，避免提前手工释放在途资源。
 
 [MakeContext](host/transfer.h) 在 READ 时取 rank1 的 `src`，在 WRITE 时取 rank1 的 `dst`。[BuildWqe](kernel/udma.cpp) 把该区间的 TID、TokenValue 和远端地址分别写入 `wqe[1]`、`wqe[4]`、`wqe[5]`。每条 WQE 只携带一对远端内存凭据。
 
 ## 验收记录
 
-2026-12-25 在上述一次性容器内用物理卡 0、1 和手工指定的 `udmac0d1e5` EID 运行 `validate.sh`，仅使用 SVM 内存凭据的版本通过全部 12 项验收。离散布局沿用原 Demo，块长 656 B，源间距 2048 B，目标间距 1024 B。源间隙填 0x5A，目标间隙填 0xA5。所有读写均从目标卡做 D2H 回读，另校验源卡和两端未参与传输的区域。
+当前版本的 `validate.sh` 检查 SQ、CQ 深度均为 32768。每核单次最多提交 8192 块，单次从空队列开始的用例不会回绕。批量 32 和 31 的用例分别检查整批和尾批。
+
+### 历史实测（`5202146`，SQ 512、CQ 64）
+
+2026-12-25 在上述一次性容器内用物理卡 0、1 和手工指定的 `udmac0d1e5` EID 运行 `validate.sh`，当时每批等待一次，通过全部 12 项验收。离散布局沿用原 Demo，块长 656 B，源间距 2048 B，目标间距 1024 B。源间隙填 0x5A，目标间隙填 0xA5。所有读写均从目标卡做 D2H 回读，另校验源卡和两端未参与传输的区域。
 
 | 阶段 | 用例 | 实测结果 |
 | --- | --- | --- |
@@ -104,7 +108,7 @@ make check DEVICES="0 1" EIDS="$eid0 $eid1"
 | P5 | 双核 READ、WRITE，各 513 块，批量 128 | 均通过，分配 257 / 256 块，完成 3 / 2 批，336528 B |
 | P5 | 双核 READ、WRITE，各 8192 块，批量 128 | 均通过，各核完成 32 批，合计 5373952 B |
 
-上述 12 项用于正确性验收，未验证其他板型、其他 CANN 版本或多机。此前另行编译的 HCOMM 对照 Demo 在双核 READ 的 513 和 8192 块上也均通过，分别为 3 / 2 批和 32 / 32 批。对照程序的 SQ、CQ 深度均为 32768。本示例刻意缩小队列验证回绕，批间等待完成。
+上述 12 项用于正确性验收，未验证其他板型、其他 CANN 版本或多机。此前另行编译的 HCOMM 对照 Demo 在双核 READ 的 513 和 8192 块上也均通过，分别为 3 / 2 批和 32 / 32 批。对照程序的 SQ、CQ 深度均为 32768。
 
 早期版本另做过两项排错验证。给 rank0 指定不存在的 EID 时，rank1 能收到中止通知，进程以 1 返回。通过 `container.sh` 另起容器复测期间曾出现一次 `aclInit` 返回 500000，当时前一个测试容器尚未关闭。关闭前一个容器后，在两个新容器中分别通过 4 KiB READ 和显式指定 EID 的双核 8192 块 READ。没有确认这次初始化失败的唯一原因。
 

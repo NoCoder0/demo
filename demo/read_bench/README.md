@@ -47,12 +47,14 @@ BENCH_CSV="$PWD/read-samples.csv" bash demo/aiv_hccp_urma/container.sh --read-be
 
 ## 路径差异
 
+当前脚本的 HCCP 各组均使用固定大队列。上方历史数据中，`hccp` 和 `hccp_ub` 当时的 SQ / CQ 深度为 512 / 64。当前脚本只给逐批等待的对照组加 `AIV_BENCH_DRAIN_EACH`，默认 Demo 与 `hccp_defer` 都在提交结束后收齐完成项。
+
 | CSV 名称 | 构造及提交方式 | 等待方式 | SQ / CQ 深度 |
 | --- | --- | --- | --- |
 | `hcomm` | 原版 HCOMM，查地址表，片上 UB 双缓冲并整批 DataCopy | 全部提交后 Drain | 32768 / 32768 |
-| `hccp` | 原版 HCCP，直接写 GM 中的 SQ，每条清理 64 B 缓存行 | 每批轮询一次完成 | 512 / 64 |
+| `hccp` | 直接写 GM 中的 SQ，每条清理 64 B 缓存行 | 每批轮询一次完成 | 32768 / 32768 |
 | `hcomm_each` | HCOMM 原版加 `AIV_BENCH_DRAIN_EACH` | 每批 Drain | 32768 / 32768 |
-| `hccp_ub` | HCCP 加 `AIV_BENCH_UB`，片上 UB 单缓冲，整批 DataCopy | 每批轮询一次完成 | 512 / 64 |
-| `hccp_defer` | HCCP 组批版再加 `AIV_BENCH_DEFER`，扩大队列 | 提交完本核所有批次后收齐 CQE，最后更新一次 CQ DB | 32768 / 32768 |
+| `hccp_ub` | HCCP 加 `AIV_BENCH_UB`，片上 UB 单缓冲，整批 DataCopy | 每批轮询一次完成 | 32768 / 32768 |
+| `hccp_defer` | 同样使用片上 UB 单缓冲，整批 DataCopy | 提交完本核所有批次后收齐 CQE，最后更新一次 CQ DB | 32768 / 32768 |
 
 两组 HCCP 控制实验只支持完整、对齐的 128 条 READ 批次。连续提交版要求整次操作能放进队列。它与 HCOMM 仍有地址计算、缓冲数量及 CQ 轮询实现的差异。控制实验反映实现的组合成本，不能把差值全部归给某一条指令。

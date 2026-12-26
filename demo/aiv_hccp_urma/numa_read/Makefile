@@ -18,8 +18,8 @@ $(NUMA_DIR)/smoke/udma.o: kernel/udma.cpp common/udma.h Makefile $(NUMA_DIR)/Mak
 	$(LLD) -m aicorelinux -Ttext=0 $@.tmp.o -static -o $@
 
 $(NUMA_HOST): $(NUMA_DIR)/bench.cpp $(NUMA_DIR)/host_target.h $(wildcard host/*.h common/*.h) ../read_bench/read_bench.h Makefile $(NUMA_DIR)/Makefile
-	$(CXX) $(HOST_FLAGS) -I/usr/include/ub/umdk/urma -DAIV_BENCH_DEFER -DAIV_READ_BENCH $< $(HOST_LIBS) -lurma -o $@
+	$(CXX) $(HOST_FLAGS) -I/usr/include/ub/umdk/urma -DAIV_READ_BENCH $< $(HOST_LIBS) -lurma -o $@
 
 $(NUMA_KERNEL): kernel/udma.cpp common/udma.h Makefile $(NUMA_DIR)/Makefile
-	$(CCEC) -c $(KERNEL_FLAGS) -DAIV_BENCH_DEFER -DAIV_BENCH_UB -I. $< -o $@.tmp.o
+	$(CCEC) -c $(KERNEL_FLAGS) -DAIV_BENCH_UB -I. $< -o $@.tmp.o
 	$(LLD) -m aicorelinux -Ttext=0 $@.tmp.o -static -o $@
