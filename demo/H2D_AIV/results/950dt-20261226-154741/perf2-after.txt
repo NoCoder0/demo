@@ -1,0 +1,5 @@
+2026-12-26T15:50:40+08:00
+| npu-smi 26.3.0.b070                              Version: 26.3.0.b070                                            |
+| 3      | Ascend950DT      | OK            | 397.3                 50                       0     / 0             |
+|        |                  | NA            | 0                     0     / 0                4823  / 98304         |
+| No running processes found in NPU 3                                                                              |

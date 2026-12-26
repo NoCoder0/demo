@@ -1,0 +1,26 @@
+2026-12-26T08:05:07+00:00
+[host] device=udmac1d1e2 index=0 eid=::7f:200:10:0:df6a:cb06
+[npu] physical=0 logical=0
+[npu] device=udmac0d0e2 index=0 eid=::200:10:0:df66:106
+[npu] device=udmac0d1e5 index=0 eid=::41:500:10:0:df66:1200
+[npu] device=udmac0d1e5 index=1 eid=::7f:500:10:0:df66:1b00
+[npu] device=udmac0d1e5 index=2 eid=::47:500:10:0:df66:1800
+[npu] device=udmac0d1e5 index=3 eid=::46:500:10:0:df66:1700
+[npu] device=udmac0d1e5 index=4 eid=::45:500:10:0:df66:1600
+[npu] device=udmac0d1e5 index=5 eid=::44:500:10:0:df66:1500
+[npu] device=udmac0d1e5 index=6 eid=::43:500:10:0:df66:1400
+[npu] device=udmac0d1e5 index=7 eid=::42:500:10:0:df66:1300
+[npu] device=udmac0d1e3 index=0 eid=::ff:14c0:0:0:f4:4700
+[npu] device=udmac0d0e3 index=0 eid=::1:300:10:0:df66:206
+[npu] device=udmac0d0e3 index=1 eid=::3f:300:10:0:df66:b06
+[npu] device=udmac0d0e3 index=2 eid=::8:300:10:0:df66:906
+[npu] device=udmac0d0e3 index=3 eid=::7:300:10:0:df66:806
+[npu] device=udmac0d0e3 index=4 eid=::6:300:10:0:df66:706
+[npu] device=udmac0d0e3 index=5 eid=::5:300:10:0:df66:606
+[npu] device=udmac0d0e3 index=6 eid=::4:300:10:0:df66:506
+[npu] device=udmac0d0e3 index=7 eid=::3:300:10:0:df66:406
+[npu] device=udmac0d0e3 index=8 eid=::2:300:10:0:df66:306
+[npu] device=udmac0d1e2 index=0 eid=::40:200:10:0:df66:1106
+[PASS] list
+rc=0
+2026-12-26T08:05:30+00:00

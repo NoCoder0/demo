@@ -1,0 +1,53 @@
+2026-12-26T07:50:01+00:00
+[host] device=udmac1d1e5 nic_node=3 index=0 eid=::7f:500:10:0:df6a:cb06 touch_cpu=288
+[numa] first-touch node=3 pages=4098/4098
+[numa] registered node=3 pages=4098/4098
+[host] read-only segment=16785408 B target_jetties=38018,38019 ctp_count=2
+[npu] physical=3 logical=0
+[npu] device=udmac0d0e2 index=0 eid=::200:10:0:df66:6106
+[npu] HBM SVM ready, ctp_count=2
+[core0] jetty=10666 host_jetty=38018 tpn=8388641 sq=32768 cq=32768
+[core1] jetty=10667 host_jetty=38019 tpn=8388642 sq=32768 cq=32768
+[probe] round=1 cores=2 blocks=2 bytes=4096 batch=1
+[core0] first=0 blocks=1 submitted=1 doorbells=1 cqes=1 pi=1 ci=1 result=0 cqe=00000006 max_poll=18
+[core1] first=1 blocks=1 submitted=1 doorbells=1 cqes=1 pi=1 ci=1 result=0 cqe=00000006 max_poll=17
+[probe] verified payload=8192 B, padding and guard intact, kernel_us=342.648
+[probe] rounds=1 mean_us=342.648 payload_GB_s=0.024
+[read] round=1 cores=2 blocks=8192 bytes=656 batch=1
+[core0] first=0 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=4097 ci=4097 result=0 cqe=00000006 max_poll=36
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=4097 ci=4097 result=0 cqe=00000006 max_poll=35
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=6112.094
+[read] round=2 cores=2 blocks=8192 bytes=656 batch=1
+[core0] first=0 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=8193 ci=8193 result=0 cqe=00000006 max_poll=35
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=8193 ci=8193 result=0 cqe=00000006 max_poll=35
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=6054.440
+[read] round=3 cores=2 blocks=8192 bytes=656 batch=1
+[core0] first=0 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=12289 ci=12289 result=0 cqe=00000006 max_poll=41
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=12289 ci=12289 result=0 cqe=00000006 max_poll=39
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=6091.998
+[read] round=4 cores=2 blocks=8192 bytes=656 batch=1
+[core0] first=0 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=16385 ci=16385 result=0 cqe=00000006 max_poll=36
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=16385 ci=16385 result=0 cqe=00000006 max_poll=35
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=6014.566
+[read] round=5 cores=2 blocks=8192 bytes=656 batch=1
+[core0] first=0 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=20481 ci=20481 result=0 cqe=00000006 max_poll=35
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=20481 ci=20481 result=0 cqe=00000006 max_poll=35
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=6062.830
+[read] round=6 cores=2 blocks=8192 bytes=656 batch=1
+[core0] first=0 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=24577 ci=24577 result=0 cqe=00000006 max_poll=36
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=24577 ci=24577 result=0 cqe=00000006 max_poll=36
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=6172.022
+[read] round=7 cores=2 blocks=8192 bytes=656 batch=1
+[core0] first=0 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=28673 ci=28673 result=0 cqe=00000006 max_poll=41
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=28673 ci=28673 result=0 cqe=00000006 max_poll=40
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=6148.736
+[read] round=8 cores=2 blocks=8192 bytes=656 batch=1
+[core0] first=0 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=32769 ci=32769 result=0 cqe=00000002 max_poll=35
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=4096 cqes=4096 pi=32769 ci=32769 result=0 cqe=00000002 max_poll=35
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=6099.626
+[read] rounds=8 mean_us=6094.539 payload_GB_s=0.882
+[numa] final node=3 pages=4098/4098
+[host] source intact
+[PASS] read
+rc=0
+2026-12-26T07:50:08+00:00

@@ -1,0 +1,461 @@
+2026-12-26T08:06:12+00:00
+[host] device=udmac1d1e2 nic_node=3 index=0 eid=::7f:200:10:0:df6a:cb06 touch_cpu=288
+[numa] first-touch node=3 pages=4098/4098
+[numa] registered node=3 pages=4098/4098
+[host] read-only segment=16785408 B target_jetties=52642,52643 ctp_count=2
+[npu] physical=0 logical=0
+[npu] device=udmac0d0e2 index=0 eid=::200:10:0:df66:106
+[npu] HBM SVM ready, ctp_count=2
+[core0] jetty=10995 host_jetty=52642 tpn=8388641 sq=32768 cq=32768
+[core1] jetty=10996 host_jetty=52643 tpn=8388643 sq=32768 cq=32768
+[probe] round=1 cores=2 blocks=2 bytes=4096 batch=1
+[core0] first=0 blocks=1 submitted=1 doorbells=1 cqes=1 pi=1 ci=1 result=0 cqe=00000006 max_poll=16
+[core1] first=1 blocks=1 submitted=1 doorbells=1 cqes=1 pi=1 ci=1 result=0 cqe=00000006 max_poll=17
+[probe] verified payload=8192 B, padding and guard intact, kernel_us=317.865
+[probe] rounds=1 mean_us=317.865 payload_GB_s=0.026
+[read] round=1 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=4097 ci=33 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=4097 ci=33 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1901.258
+[read] round=2 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=8193 ci=65 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=8193 ci=65 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1900.646
+[read] round=3 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=12289 ci=97 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=12289 ci=97 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1893.226
+[read] round=4 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=16385 ci=129 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=16385 ci=129 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1893.342
+[read] round=5 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=20481 ci=161 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=20481 ci=161 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.224
+[read] round=6 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=24577 ci=193 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=24577 ci=193 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1891.244
+[read] round=7 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=28673 ci=225 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=28673 ci=225 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.944
+[read] round=8 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=32769 ci=257 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=32769 ci=257 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1893.702
+[read] round=9 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=36865 ci=289 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=36865 ci=289 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.129
+[read] round=10 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=40961 ci=321 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=40961 ci=321 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.474
+[read] round=11 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=45057 ci=353 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=45057 ci=353 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1881.755
+[read] round=12 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=49153 ci=385 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=49153 ci=385 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.326
+[read] round=13 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=53249 ci=417 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=53249 ci=417 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.748
+[read] round=14 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=57345 ci=449 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=57345 ci=449 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.508
+[read] round=15 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=61441 ci=481 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=61441 ci=481 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.174
+[read] round=16 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=65537 ci=513 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=65537 ci=513 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.438
+[read] round=17 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=69633 ci=545 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=69633 ci=545 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.293
+[read] round=18 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=73729 ci=577 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=73729 ci=577 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.572
+[read] round=19 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=77825 ci=609 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=77825 ci=609 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1892.239
+[read] round=20 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=81921 ci=641 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=81921 ci=641 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.760
+[read] round=21 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=86017 ci=673 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=86017 ci=673 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.364
+[read] round=22 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=90113 ci=705 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=90113 ci=705 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.305
+[read] round=23 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=94209 ci=737 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=94209 ci=737 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.174
+[read] round=24 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=98305 ci=769 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=98305 ci=769 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.628
+[read] round=25 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=102401 ci=801 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=102401 ci=801 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.052
+[read] round=26 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=106497 ci=833 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=106497 ci=833 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.725
+[read] round=27 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=110593 ci=865 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=110593 ci=865 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.929
+[read] round=28 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=114689 ci=897 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=114689 ci=897 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.117
+[read] round=29 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=118785 ci=929 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=118785 ci=929 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.282
+[read] round=30 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=122881 ci=961 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=122881 ci=961 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1883.270
+[read] round=31 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=126977 ci=993 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=126977 ci=993 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.338
+[read] round=32 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=131073 ci=1025 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=131073 ci=1025 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.788
+[read] round=33 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=135169 ci=1057 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=135169 ci=1057 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.289
+[read] round=34 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=139265 ci=1089 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=139265 ci=1089 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1882.767
+[read] round=35 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=143361 ci=1121 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=143361 ci=1121 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.698
+[read] round=36 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=147457 ci=1153 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=147457 ci=1153 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1891.082
+[read] round=37 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=151553 ci=1185 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=151553 ci=1185 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.098
+[read] round=38 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=155649 ci=1217 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=155649 ci=1217 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.846
+[read] round=39 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=159745 ci=1249 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=159745 ci=1249 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.612
+[read] round=40 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=163841 ci=1281 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=163841 ci=1281 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.623
+[read] round=41 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=167937 ci=1313 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=167937 ci=1313 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.809
+[read] round=42 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=172033 ci=1345 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=172033 ci=1345 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.176
+[read] round=43 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=176129 ci=1377 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=176129 ci=1377 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.115
+[read] round=44 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=180225 ci=1409 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=180225 ci=1409 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.052
+[read] round=45 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=184321 ci=1441 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=184321 ci=1441 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1890.874
+[read] round=46 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=188417 ci=1473 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=188417 ci=1473 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.489
+[read] round=47 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=192513 ci=1505 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=192513 ci=1505 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.789
+[read] round=48 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=196609 ci=1537 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=196609 ci=1537 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.365
+[read] round=49 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=200705 ci=1569 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=200705 ci=1569 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.829
+[read] round=50 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=204801 ci=1601 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=204801 ci=1601 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1890.787
+[read] round=51 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=208897 ci=1633 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=208897 ci=1633 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.161
+[read] round=52 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=212993 ci=1665 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=212993 ci=1665 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.877
+[read] round=53 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=217089 ci=1697 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=217089 ci=1697 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.986
+[read] round=54 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=221185 ci=1729 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=221185 ci=1729 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.237
+[read] round=55 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=225281 ci=1761 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=225281 ci=1761 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.446
+[read] round=56 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=229377 ci=1793 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=229377 ci=1793 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1882.593
+[read] round=57 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=233473 ci=1825 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=233473 ci=1825 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.433
+[read] round=58 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=237569 ci=1857 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=237569 ci=1857 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.172
+[read] round=59 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=241665 ci=1889 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=241665 ci=1889 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.747
+[read] round=60 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=245761 ci=1921 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=245761 ci=1921 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.766
+[read] round=61 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=249857 ci=1953 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=249857 ci=1953 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1889.126
+[read] round=62 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=253953 ci=1985 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=253953 ci=1985 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1891.257
+[read] round=63 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=258049 ci=2017 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=258049 ci=2017 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.082
+[read] round=64 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=262145 ci=2049 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=262145 ci=2049 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.094
+[read] round=65 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=266241 ci=2081 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=266241 ci=2081 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.527
+[read] round=66 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=270337 ci=2113 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=270337 ci=2113 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1880.333
+[read] round=67 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=274433 ci=2145 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=274433 ci=2145 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.056
+[read] round=68 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=278529 ci=2177 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=278529 ci=2177 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.489
+[read] round=69 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=282625 ci=2209 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=282625 ci=2209 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.829
+[read] round=70 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=286721 ci=2241 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=286721 ci=2241 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.249
+[read] round=71 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=290817 ci=2273 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=290817 ci=2273 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.027
+[read] round=72 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=294913 ci=2305 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=294913 ci=2305 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.636
+[read] round=73 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=299009 ci=2337 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=299009 ci=2337 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1892.821
+[read] round=74 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=303105 ci=2369 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=303105 ci=2369 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.053
+[read] round=75 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=307201 ci=2401 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=307201 ci=2401 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.753
+[read] round=76 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=311297 ci=2433 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=311297 ci=2433 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.811
+[read] round=77 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=315393 ci=2465 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=315393 ci=2465 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.521
+[read] round=78 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=319489 ci=2497 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=319489 ci=2497 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.519
+[read] round=79 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=323585 ci=2529 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=323585 ci=2529 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1880.643
+[read] round=80 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=327681 ci=2561 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=327681 ci=2561 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1890.880
+[read] round=81 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=331777 ci=2593 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=331777 ci=2593 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.841
+[read] round=82 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=335873 ci=2625 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=335873 ci=2625 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.238
+[read] round=83 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=339969 ci=2657 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=339969 ci=2657 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.161
+[read] round=84 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=344065 ci=2689 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=344065 ci=2689 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.601
+[read] round=85 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=348161 ci=2721 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=348161 ci=2721 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.611
+[read] round=86 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=352257 ci=2753 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=352257 ci=2753 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.483
+[read] round=87 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=356353 ci=2785 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=356353 ci=2785 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1879.710
+[read] round=88 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=360449 ci=2817 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=360449 ci=2817 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1883.395
+[read] round=89 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=364545 ci=2849 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=364545 ci=2849 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1883.884
+[read] round=90 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=368641 ci=2881 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=368641 ci=2881 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.415
+[read] round=91 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=372737 ci=2913 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=372737 ci=2913 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1892.948
+[read] round=92 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=376833 ci=2945 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=376833 ci=2945 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.947
+[read] round=93 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=380929 ci=2977 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=380929 ci=2977 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.987
+[read] round=94 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=385025 ci=3009 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=385025 ci=3009 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1883.507
+[read] round=95 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=389121 ci=3041 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=389121 ci=3041 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.043
+[read] round=96 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=393217 ci=3073 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=393217 ci=3073 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.729
+[read] round=97 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=397313 ci=3105 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=397313 ci=3105 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.662
+[read] round=98 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=401409 ci=3137 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=401409 ci=3137 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.022
+[read] round=99 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=405505 ci=3169 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=405505 ci=3169 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1886.513
+[read] round=100 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=409601 ci=3201 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=409601 ci=3201 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.605
+[read] round=101 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=413697 ci=3233 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=413697 ci=3233 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.132
+[read] round=102 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=417793 ci=3265 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=417793 ci=3265 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.946
+[read] round=103 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=421889 ci=3297 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=421889 ci=3297 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1884.340
+[read] round=104 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=425985 ci=3329 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=425985 ci=3329 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.622
+[read] round=105 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=430081 ci=3361 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=430081 ci=3361 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.365
+[read] round=106 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=434177 ci=3393 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=434177 ci=3393 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.381
+[read] round=107 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=438273 ci=3425 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=438273 ci=3425 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1887.196
+[read] round=108 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=442369 ci=3457 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=442369 ci=3457 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1890.511
+[read] round=109 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=446465 ci=3489 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=446465 ci=3489 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1885.823
+[read] round=110 cores=2 blocks=8192 bytes=656 batch=128
+[core0] first=0 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=450561 ci=3521 result=0 cqe=00000006 max_poll=1
+[core1] first=4096 blocks=4096 submitted=4096 doorbells=32 cqes=32 pi=450561 ci=3521 result=0 cqe=00000006 max_poll=1
+[read] verified payload=5373952 B, padding and guard intact, kernel_us=1888.417
+[read] rounds=110 mean_us=1887.204 payload_GB_s=2.848
+[numa] final node=3 pages=4098/4098
+[host] source intact
+[PASS] read
+rc=0
+2026-12-26T08:06:24+00:00

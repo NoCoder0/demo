@@ -1,0 +1,10 @@
+2026-12-26T08:05:04+00:00
+[host] device=udmac1d1e2 nic_node=3 index=0 eid=::7f:200:10:0:df6a:cb06 touch_cpu=288
+[numa] first-touch node=3 pages=2/2
+[numa] registered node=3 pages=2/2
+[host] read-only segment=8192 B target_jetties=52355,52356 ctp_count=2
+[numa] final node=3 pages=2/2
+[host] source intact
+[PASS] host
+rc=0
+2026-12-26T08:05:04+00:00

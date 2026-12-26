@@ -1,0 +1,25 @@
+2026-12-26T08:06:27+00:00
+[host] device=udmac1d1e2 nic_node=3 index=0 eid=::7f:200:10:0:df6a:cb06 touch_cpu=288
+[numa] first-touch node=3 pages=259/259
+[numa] registered node=3 pages=259/259
+[host] read-only segment=1060864 B target_jetties=52707,52708 ctp_count=2
+[npu] physical=0 logical=0
+[npu] device=udmac0d0e2 index=0 eid=::200:10:0:df66:106
+[npu] HBM SVM ready, ctp_count=2
+[core0] jetty=11027 host_jetty=52707 tpn=8388641 sq=32768 cq=32768
+[core1] jetty=11028 host_jetty=52708 tpn=8388643 sq=32768 cq=32768
+[probe] round=1 cores=2 blocks=2 bytes=4096 batch=1
+[core0] first=0 blocks=1 submitted=1 doorbells=1 cqes=1 pi=1 ci=1 result=0 cqe=00000006 max_poll=16
+[core1] first=1 blocks=1 submitted=1 doorbells=1 cqes=1 pi=1 ci=1 result=0 cqe=00000006 max_poll=15
+[probe] verified payload=8192 B, padding and guard intact, kernel_us=355.442
+[probe] rounds=1 mean_us=355.442 payload_GB_s=0.023
+[read] round=1 cores=2 blocks=513 bytes=656 batch=128
+[core0] first=0 blocks=257 submitted=257 doorbells=3 cqes=3 pi=258 ci=4 result=0 cqe=00000006 max_poll=26
+[core1] first=257 blocks=256 submitted=256 doorbells=2 cqes=2 pi=257 ci=3 result=0 cqe=00000006 max_poll=27
+[read] verified payload=336528 B, padding and guard intact, kernel_us=142.304
+[read] rounds=1 mean_us=142.304 payload_GB_s=2.365
+[numa] final node=3 pages=259/259
+[host] source intact
+[PASS] read
+rc=0
+2026-12-26T08:06:35+00:00

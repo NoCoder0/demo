@@ -1,0 +1,24 @@
+aarch64
+g++ (GCC) 12.3.1 (openEuler 12.3.1-110.oe2403sp4)
+/usr/local/Ascend/cann-9.2.1
+/dev/davinci0
+/dev/uburma/udmac1d1e2
+Cpus_allowed_list:	0-383
+Mems_allowed_list:	0-3
+mkdir -p build
+g++ -std=c++17 -Wall -Wextra -pthread -I. -O2  -isystem /work/include/network -isystem /usr/include/ub/umdk/urma -isystem /usr/local/Ascend/cann-9.2.1/include -isystem /usr/local/Ascend/cann-9.2.1/pkg_inc -isystem /usr/local/Ascend/cann-9.2.1/pkg_inc/runtime  host/main.cpp -o build/h2d_aiv \
+     -L/usr/local/Ascend/cann-9.2.1/lib64 -lra -lascendcl -lruntime -lurma
+/usr/local/Ascend/cann-9.2.1/bin/ccec -x cce -std=c++17 -O2 --cce-aicore-only --cce-aicore-arch=dav-c310-vec -mllvm -cce-aicore-function-stack-size=0x8000 -mllvm -cce-aicore-stack-size=0x8000 -mllvm -cce-aicore-addr-transform -I. -I/usr/local/Ascend/cann-9.2.1/asc -I/usr/local/Ascend/cann-9.2.1/asc/include -I/usr/local/Ascend/cann-9.2.1/asc/impl -I/usr/local/Ascend/cann-9.2.1/include -I/usr/local/Ascend/cann-9.2.1/asc/include/basic_api -I/usr/local/Ascend/cann-9.2.1/asc/include/adv_api -I/usr/local/Ascend/cann-9.2.1/asc/include/interface -I/usr/local/Ascend/cann-9.2.1/asc/impl/basic_api -I/usr/local/Ascend/cann-9.2.1/asc/include/utils -c kernel/read.cpp -o build/read.tmp.o
+note: kernel/read.cpp:25:16: Identify the scenario where the NOP instruction is inserted to prevent a running failure.
+/usr/local/Ascend/cann-9.2.1/bin/ld.lld -m aicorelinux -Ttext=0 -static build/read.tmp.o -o build/h2d_read.o
+efd4a53ba2f1db6fa5de02a1f97f4923926b5741d73d5fb605dc0e7259254952  build/h2d_aiv
+58d8e9f21d0d6f452253026f67b69f1b2a6e1e03f3999d9429e3abd65a4366bd  build/h2d_read.o
+	libra.so => /usr/local/Ascend/cann-9.2.1/lib64/libra.so (0x0000ffffaa1f0000)
+	libascendcl.so => /usr/local/Ascend/cann-9.2.1/lib64/libascendcl.so (0x0000ffffaa180000)
+	libruntime.so => /usr/local/Ascend/cann-9.2.1/lib64/libruntime.so (0x0000ffffa9fa0000)
+	liburma.so.0 => /lib64/liburma.so.0 (0x0000ffffa9e40000)
+	libra_hdc.so => /usr/local/Ascend/cann-9.2.1/lib64/libra_hdc.so (0x0000ffffa9900000)
+	libra_peer.so => /usr/local/Ascend/cann-9.2.1/lib64/libra_peer.so (0x0000ffffa98b0000)
+	libruntime_common.so => /usr/local/Ascend/cann-9.2.1/lib64/libruntime_common.so (0x0000ffffa9500000)
+	liburma_common.so.0 => /lib64/liburma_common.so.0 (0x0000ffffa6080000)
+BUILD_OK

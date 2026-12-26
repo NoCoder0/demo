@@ -1,0 +1,37 @@
+2026-12-26T15:50:48+08:00
+aarch64
+image=quay.io/ascend/vllm-ascend:v0.34.0rc1-a5-openeuler digest=sha256:d85708de25c61e109f9e2377bc8d9e5e025a19373d0c18eec2a20fc1debc52dd network=none
+NUMA node0 CPU(s):                    0-95
+NUMA node1 CPU(s):                    96-191
+NUMA node2 CPU(s):                    192-287
+NUMA node3 CPU(s):                    288-383
+Version=26.3.0.b070
+ascendhal_version=7.35.23
+aicpu_version=1.0
+tdt_version=1.0
+CANN=/usr/local/Ascend/cann-9.2.1
+aarch64
+umdk-dlock-lib-26.06.0-B026.oe2403sp4.aarch64
+umdk-urma-bin-26.06.0-B026.oe2403sp4.aarch64
+umdk-urma-devel-26.06.0-B026.oe2403sp4.aarch64
+umdk-urma-lib-26.06.0-B026.oe2403sp4.aarch64
+umdk-urma-tools-26.06.0-B026.oe2403sp4.aarch64
+umdk-urpc-framework-26.06.0-B026.oe2403sp4.aarch64
+umdk-urpc-framework-devel-26.06.0-B026.oe2403sp4.aarch64
+umdk-urpc-framework-tools-26.06.0-B026.oe2403sp4.aarch64
+umdk-urpc-umq-26.06.0-B026.oe2403sp4.aarch64
+umdk-urpc-umq-devel-26.06.0-B026.oe2403sp4.aarch64
+umdk-urpc-umq-tools-26.06.0-B026.oe2403sp4.aarch64
+96f39720f2302bd5eb36a1f2a851f4d29ff108eda7726e8b989b8b1efaa06981  /work/include/network/hccp.h
+6a6fbb3de969ecacb03cc9893bd26edcfb64df5981297abcf027051c3aaa9ddd  /work/include/network/hccp_async.h
+42cb1e6b6bc77d99f956d7390ef52536b3f8e56ca46c61193677b0bcf0e3fdb3  /work/include/network/hccp_async_ctx.h
+35cb4b725a36eedebd4b4a1768fa9363ec91fd31535ffcb4dcfe2514318a8e71  /work/include/network/hccp_common.h
+f0eb68137461999de08cef2d259baa98c9cec4b8b40ad10e7c371f64b72de54e  /work/include/network/hccp_ctx.h
+b453ce0ac15cdedfe8a6096781135ec746e6a97a81006314a37f1cefa8f4323f  /work/include/network/hccp_ctx_dfx.h
+e1b712548a7b7bf75c1ce3439c6c102af4ea33e3a011b3c716919aed47e78d77  /work/include/network/hccp_ctx_tp.h
+455812290089384d054a07a56b51cd7ce5db84109eae91d6645479432353c54a  /work/include/network/hccp_nda.h
+9ebae124258344773f688f6dd03b6e68b26c0fc2e589b5f582f626dffcba6eec  /work/include/network/hccp_opcode.h
+43bde436f1bce6a319de10f028463bd7d0eb473a86852283f784c8aa2a607444  /work/include/network/hccp_ping.h
+19c8ad63c1d20227fa072cc258b6c103ba2b5bc8363f80571e49fd2f1fada6e2  /work/include/network/hccp_tlv.h
+hccp_headers=c9e5557f10129af73e356e6a1a4517599b688d4c
+device_args=3 ::200:10:0:df66:6106 udmac1d1e5 ::7f:500:10:0:df6a:cb06 288 3
